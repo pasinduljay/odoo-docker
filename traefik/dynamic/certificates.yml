@@ -1,0 +1,15 @@
+# Odoo Docker Stack – Traefik Dynamic Config (Cloudflare Origin Certificate)
+# Used when SSL mode = Cloudflare. Cert + key are placed in traefik/certs/ at deploy time.
+tls:
+  certificates:
+    - certFile: /etc/traefik/certs/origin-cert.pem
+      keyFile: /etc/traefik/certs/origin-key.pem
+
+  options:
+    default:
+      minVersion: VersionTLS12
+      sniStrict: true
+      cipherSuites:
+        - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+        - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+        - TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305

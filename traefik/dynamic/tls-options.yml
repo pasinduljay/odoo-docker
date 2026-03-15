@@ -1,0 +1,12 @@
+# Odoo Docker Stack – Traefik Dynamic Config (Let's Encrypt)
+# Used when SSL mode = Let's Encrypt / ACME
+# Certificates are managed automatically by Traefik – no static certs needed here.
+tls:
+  options:
+    default:
+      minVersion: VersionTLS12
+      sniStrict: true
+      cipherSuites:
+        - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+        - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+        - TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305

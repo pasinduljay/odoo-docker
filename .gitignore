@@ -1,0 +1,24 @@
+# Secrets – never commit these
+odoo_pg_pass
+
+# Cloudflare origin certificates
+traefik/certs/origin-cert.pem
+traefik/certs/origin-key.pem
+
+# Let's Encrypt ACME storage
+traefik/acme/acme.json
+
+# Runtime logs
+traefik/logs/*.log
+traefik/logs/access.log
+
+# Generated docker-compose.yml (created by server-mgr at deploy time)
+# Comment the line below if you want to commit a default compose file
+docker-compose.yml
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
